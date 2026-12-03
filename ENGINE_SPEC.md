@@ -25,7 +25,7 @@ The AI Design Engine transforms Business Analysis (BA) documentation and visual 
 Execute the design process strictly in the following 7-phase order:
 
 ### Phase 1 — Reference Images to UI Kit
-1. **Intake first:** in a single message, ask the user (a) for about 3 reference UI designs, (b) their primary color, (c) their preferred font or whether to follow the text in the references, and (d) any sample UI/product to analyze and learn the style from. Then summarize the answers as a Project Style Brief for confirmation. Details: `skills/ui-kit-generator/SKILL.md` §0.
+1. **Intake first:** in a single message, ask the user (a) for about 3 reference UI designs, (b) their primary color, (c) their preferred font or whether to follow the text in the references, and (d) any sample UI/product to analyze and learn the style from. Then summarize the answers as a Project Style Brief for confirmation. If the user has no references, use the built-in Fallback Reference Library (`skills/ui-kit-generator/references/fallback-references/`); if their references leave gaps (e.g. charts, tables, modals), use it only for the missing areas; if their references are sufficient, do not use it. The user's own references, primary color and font always take priority. Details: `skills/ui-kit-generator/SKILL.md` §0.
 2. Analyze the references for visual style, colors, typography, spacing, layout patterns, borders, radius, and component appearance. Extract reusable visual principles rather than copying reference images directly.
 3. Generate a reusable UI Kit directly in Figma (`00 — UI Kit`) consisting of native, editable Figma elements, styles/variables, and components—not screenshots.
 4. Do **not** require BA documents at this stage.

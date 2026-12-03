@@ -28,10 +28,11 @@ When Phase 1 starts (the user opens this project, says "start", or asks for a UI
 
 **Intake rules**
 - **Ask first, then wait.** Do not generate the UI Kit until the user has answered or explicitly said to proceed without something.
-- **Every answer is optional.** If the user skips an item: (1)/(4) no references → ask once more, then proceed only on explicit confirmation and state that the style is generic; (2) derive from references and flag as Assumption; (3) default to "follow the references", else a neutral sans-serif (e.g. Inter) flagged as Assumption.
+- **Every answer is optional.** If the user skips an item: (1)/(4) no references → ask once more; if the user still has none, tell them you will use the **built-in Fallback Reference Library** (Mode A below) and continue after they agree; (2) derive from references and flag as Assumption; (3) default to "follow the references", else a neutral sans-serif (e.g. Inter) flagged as Assumption.
 - **Do not re-ask what is already provided** in the conversation, attached images, or existing brand files.
 - **Reading references:** for images, view them; for Figma links, read them with the available Figma tools (screenshot, design context, variables) and never claim to have inspected anything the tools did not return. If a link is inaccessible, say so and ask for screenshots.
 - **Playback before building:** after receiving answers, summarize them as a short **Project Style Brief** (references used, primary color + source, font + source, style principles learned, assumptions) and let the user correct it. Then continue to Section 1.
+- **Fallback Reference Library (backup only):** `references/fallback-references/` holds 9 curated reference UIs plus `README.md` (coverage map, shared style principles, usage rules). **Mode A (full fallback):** the user has no references → analyze all nine and build the whole UI Kit from them. **Mode B (gap fill):** the user's references miss some areas (e.g. charts, tables, calendar/date picker, modals, sidebar, auth) → use only the matching images from the README coverage map for those areas. **If the user's own references are sufficient, do not use the library at all.** The user's references, primary color and font always win on conflict. Always state in the Project Style Brief which parts came from the fallback library. Learn principles only — never copy logos, brand names, photos or copy.
 - Keep the intake lean: it asks only these four things. Other optional inputs (brand guidelines, existing design system, constraints) are covered under Inputs below.
 
 ---
@@ -50,7 +51,7 @@ Optional inputs (use only if provided):
 
 > **Phase 1 Input Rules:**
 > - **Do not require BA documents at this stage.** The UI Kit is generated from visual references, not BA documentation.
-> - If visual reference images are missing, stop and ask the user to provide them before generating the UI Kit (the Intake Questionnaire above is the first step and covers this).
+> - If visual reference images are missing, stop and ask the user (if they truly have none, use the Fallback Reference Library per §0) to provide them before generating the UI Kit (the Intake Questionnaire above is the first step and covers this).
 > - Do not assume optional materials exist if they have not been provided.
 
 ---

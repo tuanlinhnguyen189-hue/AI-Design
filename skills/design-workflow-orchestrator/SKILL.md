@@ -103,7 +103,7 @@ For each phase, track:
 
 - **Resume from actual state:** Start from the project's current verified phase rather than restarting from scratch.
 - **Enforce strict phase ordering:**
-  - If no UI Kit exists → start at **Phase 1** and run the **Intake Questionnaire** (`ui-kit-generator` §0) as one message before anything else: reference UIs (~3), primary color, font preference, sample UI to analyze. Do not ask for BA documents yet.
+  - If no UI Kit exists → start at **Phase 1** and run the **Intake Questionnaire** (`ui-kit-generator` §0) as one message before anything else: reference UIs (~3), primary color, font preference, sample UI to analyze. If the user has no references, `ui-kit-generator` falls back to its built-in Fallback Reference Library (full, or gap-fill only for uncovered areas). Do not ask for BA documents yet.
   - If initial UI Kit exists but is not yet locked → stop at **Phase 2** for manual user refinement and explicit lock.
   - If UI Kit is locked and no BA document/first screen exists → start **Phase 3**, ask for the BA document, run `ba-requirement-analysis`, then design **exactly one** representative screen via `calibration-screen-designer`.
   - If the first screen exists but is not yet approved → stop at **Phase 4** for manual user refinement and explicit approval.
