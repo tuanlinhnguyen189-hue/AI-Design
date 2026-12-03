@@ -120,7 +120,8 @@ For each phase, track:
   - Discovers both AI-created and human-created native components before creating anything new (reuse before creation; preserve user-created assets).
   - Manages shared native components on `01 — Components` (8 fixed-width categories: `01 — Actions` .. `08 — Data Visualization`) and shared multi-component workflows on `02 — Patterns` (8 fixed-width pattern families) with functional `00 — Navigation Index` links, strictly aligned with locked `00 — UI Kit` tokens (Primitive → Semantic Light/Dark → Component).
   - Keeps project-specific extensions separate from the shared Core Design System unless explicitly approved by the user.
-  - Maintains a live inventory and supports strict Design System Coverage reporting (`Complete`, `Partial`, `Missing`, `Not Applicable`, `Unsupported / Requires Manual Work`).
+  - Enforces [`TOKEN_BINDING_SPEC.md`](../../TOKEN_BINDING_SPEC.md) (**DESIGN SYSTEM FIRST — NEVER HEX FIRST**) across all 7 phases, together with Native Text Style binding (`setTextStyleIdAsync`) and Auto Layout `HUG`/`FILL` resizing. Do not mark a phase complete while `UNBOUND` / `INCORRECT BINDING` items remain unresolved or unreported.
+  - Maintains a live inventory and supports strict Design System Coverage reporting (`Complete`, `Partial`, `Missing`, `Not Applicable`, `Unsupported / Requires Manual Work`) plus the 5-state Token Binding Validation defined in the spec.
   - Never autonomously modifies locked design tokens, deletes existing assets, creates new categories, or arbitrarily reorganizes approved category frames without explicit user approval.
   - Prevents concurrent modifications to the same Figma component from multiple agents.
 - **Avoid redundant work:** Do not repeat completed and approved phases unless the user requests it or a QA review identifies a concrete issue.

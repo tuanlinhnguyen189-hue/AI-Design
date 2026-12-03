@@ -126,7 +126,7 @@ Keep the kit lean and reusable—do not speculate on product-specific business f
   8. **`08 — Motion System`** — Duration scale (`instant`–`slow`), easing curves, interaction transitions, and reduced-motion rules.
   9. **`09 — Accessibility Foundations`** — WCAG 2.2 AA contrast targets, focus rings, keyboard behavior, touch target minimums, and screen-reader rules.
 - **Strict Layer Naming & Preservation:** Use numbered category frames and descriptive names (avoid generic `Frame 123` / `Group 456`). Never alter approved token values just to make the canvas look cleaner.
-- Bind visual properties to the defined semantic variables and local text/effect styles wherever supported.
+- Bind visual properties to the defined semantic variables and local text/effect styles wherever supported. Generate **actual** Figma Variable collections (`01 Primitives` → `02 Semantic Tokens` Light/Dark → `03 Component Tokens`) with real aliases—not visual swatches alone—and verify collections/modes match documentation, per [`TOKEN_BINDING_SPEC.md`](../../TOKEN_BINDING_SPEC.md).
 - **Honest Tool Reporting:** Never claim to have created, inspected, or updated Figma variables, styles, or components unless the available tools actually executed and verified those actions. If Figma editing is unavailable, clearly explain the limitation, deliver the structured UI Kit specification, and ask the user how to proceed.
 
 ## 6. Phase 2 — User Refinement, Approval, and Lock

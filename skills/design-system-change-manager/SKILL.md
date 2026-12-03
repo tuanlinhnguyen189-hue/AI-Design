@@ -122,6 +122,7 @@ Provide a structured summary containing:
 # Important Rules
 
 - **User is the final decision-maker:** No design system change is final without explicit user approval.
+- **Protect Locked Variables & Token Architecture:** Follow [`TOKEN_BINDING_SPEC.md`](../../TOKEN_BINDING_SPEC.md) §3. Never silently create duplicate variables or alter locked `01 Primitives` / `02 Semantic Tokens` / `03 Component Tokens`. For a `MISSING TOKEN` (including a new Component Token needed by a new component), document the gap, propose the exact mapping, and require explicit user approval first.
 - **Protect Approved External Icon Library:** Treat the approved external Figma icon library reference (e.g., *Microsoft Fluent System Iconography*) as a protected design-system foundation—require explicit user approval and impact analysis before switching, detaching, or replacing the source icon library.
 - **No silent edits:** Never quietly alter approved tokens, styles, components, or screens.
 - **No scope creep:** Never turn a narrow change request into a broad redesign.
