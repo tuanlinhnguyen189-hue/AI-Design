@@ -69,7 +69,8 @@ Confirm: appearance unchanged, dimensions unchanged, Auto Layout intact, text st
 4. Hardcoded HEX is not acceptable when an appropriate approved Variable exists.
 5. Preserve user-created assets and manually approved designs; repair bindings in place rather than regenerating.
 6. Do not restructure the 7-phase workflow.
-7. **Precedence when rules conflict:** locked tokens & user-approved edits > this spec > reuse-before-creation > speed/convenience. When unresolved, stop and ask.
+7. **Scopes & selectability:** Primitive color variables must be selectable in pickers (explicit scopes, never `[]`) so designers can choose any shade; selectable does not mean preferred — components and screens still bind Semantic/Component tokens first, and a direct primitive binding there is `INCORRECT BINDING` unless approved. Full rules: `skills/ui-kit-generator/SKILL.md` §3.D.
+8. **Precedence when rules conflict:** locked tokens & user-approved edits > this spec > reuse-before-creation > speed/convenience. When unresolved, stop and ask.
 
 ## 4. Responsibilities by skill
 

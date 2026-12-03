@@ -84,6 +84,26 @@ Define a clean, purposeful token system covering relevant categories:
 - **Motion System (`08 — Motion System`):** Reusable duration tokens (`instant`, `fast`, `normal`, `moderate`, `slow`), easing curves, interaction feedback, entrance/exit patterns, and `prefers-reduced-motion` guidance (avoid decorative bloat).
 - **Accessibility Foundations (`09 — Accessibility Foundations`):** Target **WCAG 2.2 AA** (color contrast ratios, focus indicators, keyboard navigation, touch target minimums `≥44×44px` mobile / `≥24×24px` web, semantic roles, accessible labels, error associations, reduced motion, screen-reader considerations). Never treat visual appearance alone as proof of compliance.
 
+### D. Variable Scopes, Picker Visibility & Complete Ramps (Mandatory)
+Figma only lists a Variable in a picker when its `scopes` match the property being edited (Fill, Stroke, Text, Radius, Gap…). A Variable with `scopes = []` is **hidden from every picker**—the designer sees only the one currently applied, which looks like "only a few colors exist". Never leave `[]` on tokens a designer must be able to choose.
+
+| Token layer | Scopes to set |
+| :--- | :--- |
+| **Primitive colors** (every shade of every family) | `["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"]` — so the full ramp (e.g. brand 50–950, pink 50–950) is selectable for fill, stroke and effects. *Project override of the generic "hide primitives" advice.* |
+| Semantic `bg/*` | `["FRAME_FILL", "SHAPE_FILL"]` (`canvas` may be frame-only) |
+| Semantic `text/*` | `["TEXT_FILL"]` |
+| Semantic `border/*` | `["STROKE_COLOR"]` |
+| Semantic `icon/*` | `["SHAPE_FILL", "STROKE_COLOR"]` |
+| Component color tokens | By role: fill → `FRAME_FILL` / `SHAPE_FILL`, text → `TEXT_FILL`, border → `STROKE_COLOR` |
+| Spacing / gap | `["GAP", "WIDTH_HEIGHT"]`; radius → `["CORNER_RADIUS"]` |
+| Raw numeric primitives (spacing/radius scale) | May stay `[]` — designers use the semantic numeric tokens |
+
+Rules:
+- Never use `ALL_SCOPES` as a shortcut; list scopes explicitly. Keep `hiddenFromPublishing = false` on all three collections so libraries stay usable in other files.
+- **Complete ramps:** every color family must contain the full 11 shades (`50, 100 … 900, 950`; Neutral also `0`). Do not leave partial ramps (e.g. only 50/200/500/600) unless the user asked for a sparse family; if a family is intentionally partial, say so in the report.
+- Selectable primitives are for exploration, documentation swatches and approved exceptions. Components and screens still bind **Semantic/Component tokens first** (`TOKEN_BINDING_SPEC.md`); a direct primitive binding on a component is reported as `INCORRECT BINDING` unless approved.
+- **Validate after creation:** read `scopes` back for every variable and report counts per collection; confirm each family has 11 shades; then ask the user to open the picker (Fill → Libraries) and confirm they can see the whole ramp. Applied-variable display is not proof of visibility.
+
 Use semantic token names where appropriate. Avoid bloated or unnecessary tokens—every token must have a clear purpose.
 
 ## 4. Define Reusable Components
