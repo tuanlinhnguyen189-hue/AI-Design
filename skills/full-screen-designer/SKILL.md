@@ -9,17 +9,23 @@ Complete the product's remaining UI screens incrementally in batches while maint
 
 ---
 
-# 1. Verify Readiness
+# 1. Verify Readiness (Mandatory Pre-Phase 5 Quality Gate)
 
-Before designing any remaining screens, verify all prerequisites:
+Before designing any remaining screens, verify **all** prerequisites and the 6-point Approved Screen Calibration Quality Gate:
 
 - Confirm that **Phase 2 (UI Kit Refinement and Lock)** is approved and locked (`00 — UI Kit`).
 - Confirm that **Phase 3 (BA Document Analysis)** is complete.
 - Confirm that **Phase 4 (First Screen Refinement and Approval)** is explicitly approved.
-- Confirm that the target Figma file, `00 — UI Kit`, and the approved first screen are accessible, and inspect the user's latest approved first screen so any manual Phase 4 refinements are captured.
-- Confirm that available tools can create native, editable Figma designs.
+- **Mandatory Quality Gate (all 6 must be verified):**
+  - [ ] The **latest** approved First Screen has been inspected directly in Figma (not the original AI-generated draft, old screenshots, or cached descriptions).
+  - [ ] All meaningful user modifications have been identified.
+  - [ ] Global design rules, reusable component rules, layout patterns, and screen-specific decisions have been distinguished.
+  - [ ] The **Approved Design Baseline** document has been created.
+  - [ ] Relevant reusable components modified in the approved First Screen have been updated on `01 — Components`.
+  - [ ] There are no unresolved locked UI Kit / design system conflicts.
+- Confirm that the target Figma file, `00 — UI Kit`, `01 — Components`, and the latest approved First Screen are accessible, and available tools can create native, editable Figma designs.
 
-If any required condition is missing—especially if the first screen has not been explicitly approved—stop immediately, explain what is needed, and do not begin full screen design.
+> **Hard Blocker:** If any mandatory item above is incomplete, **do not proceed to Full Screen Design**—stop immediately and explain which gate item must be completed first.
 
 ---
 
@@ -35,20 +41,30 @@ Present a concise **screen inventory** before beginning batch implementation.
 
 ---
 
-# 3. Design Screens Incrementally in Batches
+# 3. Design Screens Incrementally in Batches (Enforce Approved Design Baseline)
 
 - Work on one small, logical batch of screens at a time rather than generating the entire product in one step.
-- Combine all authoritative sources consistently while coordinating continuously with `component-library-manager`:
-  1. **BA document** — Business requirements, user flows, roles, permissions, data, and product logic.
-  2. **Locked UI Kit (`00 — UI Kit`)** — Design tokens and foundational styles.
-  3. **Shared Component Library (`01 — Components`)** — Reusable native component instances (buttons, form controls, notifications, feedback banners, dialogs, empty/loading/error states, cards, navigation).
-  4. **Approved first screen** — Product-specific layout, visual hierarchy, density, and design patterns.
-- **Check `01 — Components` before creating UI elements:** Always reuse existing component instances rather than duplicating shared patterns across screens.
-- When a new shared pattern emerges across screens, create it on `01 — Components` (aligned with locked `00 — UI Kit` tokens) via `component-library-manager` and instantiate it rather than creating independent visual duplicates.
+- **Before generating each screen or batch, you MUST:**
+  1. Read the **Approved Design Baseline** document.
+  2. Read the **latest approved First Screen** directly in Figma.
+  3. Reuse the approved visual language and updated component instances from `01 — Components`.
+  4. Follow all classified **global design rules** and applicable **layout patterns**.
+  5. Respect screen-specific functional requirements from the **BA document** (never treating every screen as an identical copy of the First Screen).
+  6. **Never revert to the original AI-generated visual style.**
+- **Authority Priority:**
+  - The **Approved Design Baseline** and **latest approved First Screen** take priority over the original AI-generated screen for approved visual decisions.
+  - The **BA document** remains the source of truth for business requirements, user flows, roles, permissions, and functionality.
+  - **Locked UI Kit (`00 — UI Kit`)** provides locked three-tier tokens (Primitive → Semantic Light/Dark → Component) and foundational styles; **Shared Component Library (`01 — Components`)** provides synced reusable component instances; **Pattern Library (`02 — Patterns`)** provides approved multi-component workflows.
+- **Check `01 — Components` and `02 — Patterns` before creating UI elements:** Discover both AI-created and human-created native components/patterns first, and reuse existing approved instances rather than duplicating shared patterns across screens. Keep project-specific extensions separate from the shared Core Design System unless approved.
+- **Native Text Style Binding (Mandatory Hard Gate):** Before generating each batch, retrieve all existing Text Styles (`figma.getLocalTextStylesAsync()`) from `00 — UI Kit` and map semantic text roles to exact `styleId`s. Bind every generated text layer during creation via `await textNode.setTextStyleIdAsync(styleId)` without manually recreating or overriding typography properties afterward. After generating each screen, validate every `TEXT` node to confirm `textStyleId` is applied and auto-fix any unlinked node before marking the batch complete (report any unmapped role). A visually similar but unlinked text layer is a failed implementation.
+- **Auto Layout, Hug Contents & Post-Generation Layout QA (Mandatory):** Content-driven containers (Alerts, Cards, Form sections, Validation blocks) must use `layoutSizingVertical = 'HUG'` (never fixed `40px` or arbitrary heights; never call `resize()` after setting `HUG`/`AUTO`), and multi-line text must use `textAutoResize = 'HEIGHT'` + `FILL` width. After generating each batch, programmatically verify zero text overflow or vertical clipping across all screens and auto-fix any defect before completion.
+- **External Icon Library Discipline:** Reuse existing icon instances and component structures connected to the approved external icon library; keep icon instances linked (never detach or insert arbitrary SVGs unnecessarily) and preserve fixed icon dimensions.
+- **Web & Mobile Responsive Discipline:** Apply the hybrid responsive strategy (shared components where behavior matches; responsive variants such as Mobile Drawer, Card List, Single-column Form, or Bottom Sheet where interaction differs)—never simply scale desktop layouts down.
+- When a new shared pattern emerges across screens, create it inside its matching fixed-width category frame on `01 — Components` (growing vertically by row, with strict naming and locked `00 — UI Kit` tokens) via `component-library-manager` and instantiate it rather than creating independent visual duplicates.
 - Use the same notification, feedback, form, and state components consistently across every screen.
 - Cover all relevant states for each screen: loading, empty, error, success, validation, and permission/role-based variations.
-- Never invent business rules or alter confirmed BA requirements.
-- Never autonomously change locked design tokens on `00 — UI Kit` or diverge from the approved first screen's visual patterns. If a component requires a new design-system decision, propose it via `design-system-change-manager` and wait for explicit user approval.
+- Never invent business rules, ignore manual user refinements, or overwrite user-approved Figma changes.
+- Never autonomously change locked design tokens on `00 — UI Kit` or diverge from the Approved Design Baseline. If a component requires a new design-system decision, propose it via `design-system-change-manager` and wait for explicit user approval.
 
 ---
 
@@ -83,7 +99,7 @@ Classify all findings and gaps encountered during screen design as:
 After completing each batch of screens, audit the batch against:
 
 - [ ] **UI Kit consistency** — Tokens, colors, radii, borders, and shadows match the locked `00 — UI Kit`.
-- [ ] **First-screen benchmark consistency** — Product-specific layout, visual hierarchy, density, and patterns match the approved first screen.
+- [ ] **Approved Design Baseline compliance** — Global design rules, brand/logo identity, visual style, and reusable layout patterns match the Approved Design Baseline and latest approved First Screen without reverting to the original AI-generated draft.
 - [ ] **Component reuse** — Approved components are reused cleanly without unnecessary detachments.
 - [ ] **Layout and spacing** — Grids, alignment, padding, and auto-layout rules are uniform.
 - [ ] **Typography hierarchy** — Headings, labels, body copy, and metadata follow consistent scale and hierarchy.

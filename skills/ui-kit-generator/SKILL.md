@@ -60,52 +60,29 @@ Tie each decision directly back to the provided reference images.
 
 Define a clean, purposeful token system covering relevant categories:
 
-### A. Color Palette — Full 50–950 Scales & Semantic Mappings
-- **11-Shade Scale:** For every main color family, generate all 11 shades: `50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950`.
-- **Required Color Families:**
-  - **Neutral / Gray**
-  - **Primary / Brand**
-  - **Additional Brand or Accent Colors** identified from the reference images
-- **Semantic Color Scales** (generate full or applicable scales):
-  - **Success**
-  - **Warning**
-  - **Danger / Error**
-  - **Info**
-- **Color Scale Rules:**
-  - Derive the intended brand hue and visual direction directly from the reference images.
-  - Build coherent, perceptually balanced light-to-dark steps where `500` represents the core color of each family.
-  - Use lighter shades (`50–200`) for subtle backgrounds/tints and darker shades (`700–950`) for stronger emphasis and high-contrast text.
-  - Never repeat the same HEX value across multiple shade steps.
-  - Maintain accessible contrast for text, icons, borders, and interactive states.
-  - Provide clear naming and exact HEX values for every shade.
-  - **Semantic Mapping Rule:** Keep semantic tokens (such as `text-primary`, `surface`, `border`, `success`, `warning`, `danger`, `info`) mapped/aliased directly to the generated 50–950 color scale variables rather than defining isolated raw color values.
-  - Generate scales and semantic mappings as native, editable Figma variables or color styles wherever supported.
+### A. Color Palette — Three-Tier Tokens (Primitives 50–950, Semantic Light & Dark, Component Tokens)
+- **Level 1 — Primitive Tokens (11-Shade Scale `50`–`950`):** For every applicable family (Primary/Brand, Secondary, Neutral, Accent, Success, Warning, Danger, Info—derived from the approved visual direction, not blindly generated), generate all 11 shades (`50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950`) with unique HEX values and `500` as core.
+- **Level 2 — Semantic Tokens (Light & Dark Modes):** Always generate **both Light and Dark foundation modes** sharing the same semantic token structure:
+  - **Text:** `text-primary`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse`, `text-link`
+  - **Background:** `bg-canvas`, `bg-surface`, `bg-surface-subtle`, `bg-surface-elevated`, `bg-overlay`
+  - **Border:** `border-default`, `border-subtle`, `border-strong`, `border-focus`
+  - **Interactive:** `interactive-primary`, `interactive-primary-hover`, `interactive-primary-pressed`, `interactive-primary-focus`, `interactive-primary-disabled`
+  - **Feedback:** `feedback-success`, `feedback-warning`, `feedback-danger`, `feedback-info`
+  - Never simply invert colors for Dark Mode—verify contrast, surfaces, borders, and interactive states independently. Generate full Dark Mode component showcases only when required by the project.
+  - Alias every semantic token to a Primitive variable (`VARIABLE_ALIAS`) rather than duplicating raw HEX values.
+- **Level 3 — Component Tokens:** Create component-specific tokens where they add meaningful control (`button-primary-bg`, `button-primary-bg-hover`, `button-primary-text`, `input-border-default`, `input-border-focus`, `input-border-error`, `card-background`, `card-border`, `modal-overlay`) referencing Semantic tokens via aliases.
 
-### B. Typography — Full Scale (Up to 48px)
-- Build a sensible, complete typography hierarchy covering:
-  - Small text & captions
-  - Labels
-  - Body text
-  - Headings
-  - Large headings
-  - Display / Hero text
-- **Minimum Size Coverage:** Include suitable text styles covering at least `12, 14, 16, 18, 20, 24, 28, 32, 36, 40, and 48px` (avoiding arbitrary sizes).
-- For every typography style, explicitly define:
-  - Font family
-  - Font size
-  - Font weight
-  - Line height
-  - Letter spacing (where appropriate)
-  - Semantic style name
-- Create native, editable Figma text styles wherever supported.
+### B. Typography — Web & Mobile Native Styles (Up to 48px+)
+- Cover required families: **Display, Headline, Heading (H1–H6), Body (Large/Regular/Small), Label, Caption, Overline, Button, Navigation, Numeric / Data, Monospace / Code** covering sizes from `12px` up to at least `48px` (larger display sizes when justified).
+- For every typography token define: Font family, Font size, Font weight, Line height, Letter spacing, Intended usage, and Web/Mobile responsive counterpart.
+- Create **native Figma Text Styles** with semantic naming (e.g., `Heading / H1 / Web`, `Heading / H1 / Mobile`, `Body / Regular / Web`, `Body / Regular / Mobile`, `Caption / Regular`, `Numeric / KPI`, `Code / Mono`)—never visual text samples alone.
 
-### C. Spacing, Layout, Radius, Borders, Shadows & Iconography
-- **Spacing:** Consistent spacing scale (e.g., 4px base grid)
-- **Layout:** Page margins, content widths, grid, and responsive behavior
-- **Radius:** Corner radius scale
-- **Borders:** Stroke widths and styles
-- **Shadows:** Elevation levels (only where needed)
-- **Iconography:** Icon style, stroke weight, and standard sizes
+### C. Spacing, Responsive Layout, Radius, Borders, Shadows, Iconography, Motion & Accessibility
+- **Spacing & Responsive Layout:** 4px-based spacing scale, page margins, container widths, column grids, gutters, vertical rhythm, and configurable **Desktop, Tablet, and Mobile** layout specifications.
+- **Radius, Borders & Shadows:** Complete token scales for border radius, border width, elevation shadows (`Shadow / SM, MD, LG`), and accessibility focus rings.
+- **Iconography (External Figma Icon Library):** Document the approved external icon library reference (**Primary:** *Microsoft Fluent System Iconography* — `https://www.figma.com/community/file/836835755999342788/microsoft-fluent-system-iconography`), sizing scale (`16/20/24px`), stroke weight, optical alignment, icon-text spacing, and the workspace library connection/publish requirements. **Do not** bulk-generate or copy the entire icon library inside `00 — UI Kit`; show only usage rules and representative linked specimens when the external library is connected.
+- **Motion System (`08 — Motion System`):** Reusable duration tokens (`instant`, `fast`, `normal`, `moderate`, `slow`), easing curves, interaction feedback, entrance/exit patterns, and `prefers-reduced-motion` guidance (avoid decorative bloat).
+- **Accessibility Foundations (`09 — Accessibility Foundations`):** Target **WCAG 2.2 AA** (color contrast ratios, focus indicators, keyboard navigation, touch target minimums `≥44×44px` mobile / `≥24×24px` web, semantic roles, accessible labels, error associations, reduced motion, screen-reader considerations). Never treat visual appearance alone as proof of compliance.
 
 Use semantic token names where appropriate. Avoid bloated or unnecessary tokens—every token must have a clear purpose.
 
@@ -135,17 +112,21 @@ Keep the kit lean and reusable—do not speculate on product-specific business f
 
 ## 5. Generate the UI Kit Directly in Figma
 
-- Place the entire UI Kit on a dedicated page named `00 — UI Kit`.
-- Generate **native, editable Figma elements**—auto-layout frames, components, variant sets, styles, and variables—never screenshots or flattened placeholders.
-- Organize `00 — UI Kit` into clean, structured, easy-to-edit sections:
-  1. **Foundations / Tokens:**
-     - **Color Scales Section:** Group each color family separately (Neutral/Gray, Primary/Brand, Accents, Success, Warning, Danger/Error, Info), displaying every shade from `50` to `950` with shade number, color name, and HEX value.
-     - **Semantic Color Mappings Section:** Keep semantic color tokens (`text-primary`, `surface`, `border`, `success`, `warning`, `danger`, etc.) displayed in a separate subsection clearly referencing their underlying scale shades.
-     - **Typography Section:** Display the full type scale from small text (`12px`) through Display/Hero (`48px`), showing each semantic style name, size, weight, line height, and a visual text sample.
-     - **Spacing, Layout, Radius, Borders, Shadows & Iconography:** Visual specimens for spacing steps, corner radii, borders, elevation shadows, and icon sizing.
-  2. **Core Components** — Reusable base components (buttons, inputs, controls, badges, avatars, icons).
-  3. **Composite Patterns** — Navigation primitives, form groups, cards, table primitives, modals, and feedback patterns.
-- Bind component properties to the defined semantic variables and text/effect styles wherever supported.
+- Place all foundational tokens and styles on a dedicated page named **`00 — UI Kit`** (shared reusable product components live on `01 — Components` managed by `component-library-manager`).
+- Generate **native, editable Figma elements**—auto-layout frames, styles, and variables—never screenshots or flattened placeholders.
+- **Fixed-Width Grouped Category Frames & Functional Navigation Index:** Organize `00 — UI Kit` into separate, consistent fixed-width category frames (e.g., `1360px` wide) stacked vertically with balanced spacing (growing vertically by row, never expanding horizontally):
+  0. **`00 — Navigation Index`** — Compact functional index at the top using native Figma internal node links (`hyperlink: { type: 'NODE', value: frameId }`) jumping directly to each foundation category (never decorative non-functional links).
+  1. **`01 — Color System`** — Color families grouped horizontally with shades `50` to `950` in ascending order, consistent swatch dimensions, exact HEX & token names, plus a separate Semantic Color Mappings subsection referencing the scales.
+  2. **`02 — Typography`** — Grouped by semantic hierarchy from `12px` captions up to `48px` Display/Hero, showing style name, size, weight, line height, letter spacing, and live text samples.
+  3. **`03 — Spacing & Layout`** — Spacing tokens in ascending order with names and numerical values alongside desktop grid/layout rules.
+  4. **`04 — Border Radius`** — Radius tokens ordered smallest to largest with clear visual previews and consistent labels.
+  5. **`05 — Shadows & Elevation`** — Elevation tokens and focus ring previews ordered smallest to largest.
+  6. **`06 — Iconography`** — Icon style, stroke weight, sizing, optical alignment, and reusable vector icon grid.
+  7. **`07 — Data Visualization & Charts`** *(when applicable)* — Multi-series chart palette, axes, gridlines, and trend tones.
+  8. **`08 — Motion System`** — Duration scale (`instant`–`slow`), easing curves, interaction transitions, and reduced-motion rules.
+  9. **`09 — Accessibility Foundations`** — WCAG 2.2 AA contrast targets, focus rings, keyboard behavior, touch target minimums, and screen-reader rules.
+- **Strict Layer Naming & Preservation:** Use numbered category frames and descriptive names (avoid generic `Frame 123` / `Group 456`). Never alter approved token values just to make the canvas look cleaner.
+- Bind visual properties to the defined semantic variables and local text/effect styles wherever supported.
 - **Honest Tool Reporting:** Never claim to have created, inspected, or updated Figma variables, styles, or components unless the available tools actually executed and verified those actions. If Figma editing is unavailable, clearly explain the limitation, deliver the structured UI Kit specification, and ask the user how to proceed.
 
 ## 6. Phase 2 — User Refinement, Approval, and Lock

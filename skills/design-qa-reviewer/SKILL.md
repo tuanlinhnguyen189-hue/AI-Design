@@ -20,8 +20,8 @@ Before starting a review, verify which source materials are available:
 - BA documentation or completed BA requirement analysis
 - **UI Design Completeness Review Report** (from Phase 6, including the list of user-approved missing UI states)
 - Locked, user-edited UI Kit (`00 — UI Kit`)
-- Shared Component Library (`01 — Components`) and its component inventory
-- Approved first screen (product-specific design benchmark)
+- Shared Component Library (`01 — Components`), Pattern Library (`02 — Patterns`), and their live inventory
+- Approved first screen and Approved Design Baseline (product-specific design benchmark)
 - Target screens to review (including newly added missing-state updates)
 - Relevant user flows and role/permission definitions
 
@@ -40,11 +40,12 @@ If any important source material is missing or inaccessible, clearly state the l
 ## B. UI Kit, Component Library & First-Screen Consistency
 - Check colors, typography, spacing, radius, borders, shadows, and tokens against the locked `00 — UI Kit`.
 - Verify component consistency across all screens against `01 — Components`.
+- Verify that `00 — UI Kit` and `01 — Components` maintain fixed-width grouped category frames, multi-row horizontal grids, functional `00 — Navigation Index` internal links, and strict layer naming (no generic `Frame 123` / `Group 456` names).
 - Verify that shared components are used as **native instances** where appropriate—flag unnecessary detached instances or manually duplicated UI patterns.
 - Check that component variants and properties (e.g., Type, State, Appearance, optional slots) are used correctly and consistently.
-- Check consistency with the **approved first screen** for product-specific layout, visual hierarchy, density, and patterns.
+- Check consistency with the **approved first screen** and **Approved Design Baseline** for product-specific layout, visual hierarchy, density, and patterns.
 - Flag any unauthorized visual styles or ad-hoc deviations.
-- Never silently change locked design-system decisions (`00 — UI Kit`) or approved shared components (`01 — Components`) during review.
+- Never silently change locked design-system decisions (`00 — UI Kit`) or arbitrarily reorganize approved category frames (`01 — Components`) during review.
 
 ## C. UX and Usability
 - Check information hierarchy, scannability, and visual clarity.
@@ -62,13 +63,14 @@ Using the Phase 6 **UI Design Completeness Review Report** as input, verify:
 
 Do not flag states that are not genuinely relevant to the feature under review.
 
-## E. Visual, Accessibility & Implementation Quality
-- Alignment, grids, auto-layout, and spacing consistency
-- Typography readability and hierarchy
-- Color contrast and visual legibility
-- Component visual consistency and clean native, editable Figma layer structure (no flattened screenshots or unnecessary component detachments)
-- Responsive behavior, when applicable
-- Keyboard navigation and focus state clarity, when applicable
+## E. Visual, Accessibility (WCAG 2.2 AA), Responsive & Implementation Quality
+- Alignment, grids, native Auto Layout, spacing consistency, and **content-aware `HUG`/`FILL` resizing** across Web and Mobile breakpoints (audit for unintended fixed heights such as `40px` on multi-line alerts/cards, vertical text clipping, or child overflow past parent bounds; flag any overflow/clipping as `High`)
+- Typography readability, Web/Mobile scale adaptation, hierarchy, and **100% Native Figma Text Style Binding** (audit `textStyleId` on all generated `TEXT` nodes; flag any text layer using manual typography properties instead of an existing UI Kit Text Style as a `High` failure)
+- Color contrast (WCAG 2.2 AA target — never claim compliance without verification) and Light/Dark semantic token integrity
+- Component and Pattern visual consistency across `00 — UI Kit`, `01 — Components`, and `02 — Patterns` (clean native editable Figma layers, zero flattened screenshots or unnecessary detachments, Core vs. Project-Specific separation respected)
+- Keyboard navigation, visible focus rings, accessible labels, touch target minimums, and reduced-motion considerations
+- **External Icon Library & Instance Swap Integrity:** Audit icon source consistency (approved external library), verify icons remain linked component instances (flag unnecessary detached SVGs), confirm fixed centered icon dimensions with zero stretching on resize, verify proper Auto Layout spacing & hit-target separation, and check `INSTANCE_SWAP` property configuration where applicable.
+- **Design System Coverage Validation:** When auditing Design System readiness, classify every evaluated foundation, component, pattern, and documentation area strictly as `Complete`, `Partial`, `Missing`, `Not Applicable`, or `Unsupported / Requires Manual Work`—never mark an item `Complete` if it was only described and not implemented.
 
 ---
 

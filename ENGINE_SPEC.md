@@ -47,16 +47,30 @@ Execute the design process strictly in the following 7-phase order:
 1. Stop after creating the first screen.
 2. Allow the user to review and manually refine the first screen in Figma.
 3. Wait for the user's explicit approval.
-4. Treat the approved first screen as the product-specific design benchmark (layout, visual hierarchy, and design patterns).
-5. Do not proceed to full screen design before explicit approval.
+4. Treat the **manually refined and approved first screen** as the latest source of truth for approved visual decisions—never assume the original AI-generated first screen is still the approved design.
+5. Do not proceed to full screen design before explicit approval and Approved Screen Calibration.
+
+### Phase 4.5 — Approved Screen Calibration (Mandatory Bridge Before Phase 5)
+Immediately after the user approves the First Screen and **before** Phase 5 begins:
+1. **Read the Current Approved First Screen (Step A):** Inspect the actual, latest state of the approved First Screen directly in Figma. Do not rely on the original AI-generated screen, previous screenshots, cached descriptions, or the original UI Kit alone.
+2. **Analyze User Modifications (Step B):** Compare the approved screen against the original generated screen across brand identity/logo, color palette, typography, spacing/layout, border radius/borders, shadows/elevation, components/variants, icons/visual assets, and overall visual direction.
+3. **Classify Design Decisions (Step C):** Classify every meaningful modification into:
+   - **Global design rules** (apply across the product)
+   - **Reusable component rules** (apply wherever the component is reused)
+   - **Layout patterns** (apply to screens with similar structures)
+   - **Screen-specific decisions** (apply only to the First Screen; do not blindly copy First Screen layouts to other screens)
+4. **Create Approved Design Baseline (Step D):** Produce an **Approved Design Baseline** document (approved visual style, brand/logo references, updated design rules, component references, typography & color decisions, reusable layout patterns, screen-specific exceptions, and any changes requiring UI Kit/Design System updates). If any user modification conflicts with locked `00 — UI Kit` tokens, flag the conflict and request approval via `design-system-change-manager`—never silently overwrite locked foundations.
+5. **Update Component Library (Step E):** Inspect `01 — Components`, update or create reusable components reflecting approved First Screen refinements, preserve user modifications, and ensure later screens instantiate the approved components.
+6. **Mandatory Quality Gate:** Do not start Phase 5 until all six checks pass: (a) latest approved First Screen inspected, (b) user modifications identified, (c) global vs. screen-specific changes distinguished, (d) Approved Design Baseline created, (e) relevant reusable components updated, and (f) no unresolved design system conflicts.
 
 ### Phase 5 — Full Screen Design
-1. After the user approves the first screen, design the remaining product screens incrementally in logical batches.
-2. Use three authoritative sources together:
-   - **BA document** for business requirements and product logic.
-   - **Locked UI Kit (`00 — UI Kit`)** for design tokens and reusable components.
-   - **Approved first screen** for product-specific layout, visual hierarchy, and design patterns.
-3. Maintain strict consistency with both the locked UI Kit and the approved first screen.
+1. After passing the Approved Screen Calibration Quality Gate, design the remaining product screens incrementally in logical batches.
+2. Before generating each screen or batch, the AI **must**:
+   - Read the **Approved Design Baseline** and the **latest approved First Screen** in Figma.
+   - Reuse the approved visual language and updated component instances from `01 — Components`.
+   - Follow global design rules and applicable layout patterns without reverting to the original AI-generated visual style.
+   - Respect screen-specific requirements from the **BA document** (never treating every screen as an identical copy of the First Screen).
+3. **Authority Priority:** The approved First Screen and Approved Design Baseline take priority over the original AI-generated screen for approved visual decisions; the BA document remains the source of truth for business requirements and functionality.
 
 ### Phase 6 — UI Design Completeness Review & Approved Missing State Updates
 1. After all planned product screens are designed in Phase 5, inspect the completed Figma screens against the BA document and user flows to identify missing UI states, edge cases, unhappy paths, and failure scenarios (UI completeness only—not backend QA or invented business logic).
@@ -72,16 +86,29 @@ Execute the design process strictly in the following 7-phase order:
 
 ---
 
-## 4. UI Kit & Component Library Governance
+## 4. Comprehensive Design System Architecture & Governance
 
-- **User-Edited Token Source of Truth:** Once the user refines, approves, and locks `00 — UI Kit` in Phase 2, that edited UI Kit is the authoritative source of truth for design tokens and foundational styles.
-- **Dedicated Reusable Components Page (`01 — Components`):** Shared, reusable product components are managed continuously on `01 — Components` by `component-library-manager` in parallel with Phases 3–7, evolving alongside screen design without blocking the main workflow.
-- **No Autonomous Token or Design-System Modifications:** Never modify locked design tokens on `00 — UI Kit`, replace manual user edits, or redesign approved components without explicit user approval.
-- **Strict Reuse:** Always check `01 — Components` first and reuse existing component instances rather than duplicating shared patterns across screens.
-- **Handling Missing Components:** If a reusable pattern does not exist yet on `01 — Components`, create it using locked `00 — UI Kit` tokens and add it to `01 — Components` before instantiating it; if it requires a new design-system decision or significant visual change, propose it with impact analysis and wait for explicit user approval.
-- **Concurrency & Inventory:** Maintain a clear component inventory and never modify the same Figma component simultaneously from multiple agents.
-- **Change Tracking & Impact Analysis:** Whenever an approved UI Kit or shared component change occurs, record the change and explicitly list all existing screens that may be affected.
+### 4.1 Three-Layer Core Design System vs. Project-Specific Extensions
+The AI Design Engine generates and maintains a reusable, responsive **Core Design System** structured across three strictly separated Figma pages:
+
+| Figma Page | Layer | Responsibility Boundary |
+| :--- | :--- | :--- |
+| **`00 — UI Kit`** | Foundations & Tokens | Three-tier tokens (Primitive 50–950 → Semantic Light & Dark → Component tokens), Web & Mobile Typography native styles, Spacing & Responsive Layout grids, Radius/Borders/Shadows, Iconography, Motion tokens, and WCAG 2.2 AA Accessibility foundations. |
+| **`01 — Components`** | Component Library | Reusable native Figma components across **8 fixed-width categories**: `01 — Actions`, `02 — Forms`, `03 — Data Display`, `04 — Navigation`, `05 — Feedback`, `06 — Layout`, `07 — Overlays`, `08 — Data Visualization`, using behavior-appropriate states, properties, sizes, and Web/Mobile responsive variants. |
+| **`02 — Patterns`** | Pattern Library | Larger reusable UI structures and multi-component user workflows across **8 fixed-width pattern families**: `01 — Dashboard Patterns`, `02 — Data Management`, `03 — Search & Filtering`, `04 — Onboarding`, `05 — Multi-step Forms`, `06 — Approval Workflows`, `07 — Empty & Error Experiences`, `08 — Complex Interactions`. |
+
+- **Core vs. Project-Specific Separation:** Shared reusable foundations, components, and patterns belong in the Core Design System (`00 — UI Kit`, `01 — Components`, `02 — Patterns`). Project-specific extensions derived from individual BA documents must live in a separate project extension area/page and must **never** be merged into the shared Core Design System without explicit user approval.
+- **Web & Mobile Hybrid Responsive Strategy:** Reuse shared components when structure and interaction are substantially the same; define dedicated responsive variants/patterns when behavior differs meaningfully (e.g., Desktop Sidebar → Mobile Navigation Drawer, Desktop Table → Mobile Card List, Desktop Multi-column Form → Mobile Single-column Form, Desktop Modal → Mobile Bottom Sheet). Configurable Desktop/Tablet/Mobile breakpoints—never blindly scale desktop down.
+
+### 4.2 Human-AI Collaboration & Component Discovery
+- **User-Edited Source of Truth:** Once the user refines, approves, and locks `00 — UI Kit` in Phase 2, that edited UI Kit is the authoritative source of truth for design tokens and foundational styles.
+- **Human-Created Components Are First-Class Assets:** Before creating any component, always inspect the live Figma library (not screenshots alone) to discover both AI-created and human-created native components/component sets, inspect their names, IDs, variants, and properties, and update the component inventory. Never silently rename, move, overwrite, or replace user-created assets; ask the user when classification is ambiguous.
+- **Reuse Before Creation:** Always search `01 — Components` and `02 — Patterns` first. Create new components/patterns only when no equivalent or compatible variant exists, and keep them synced with the inventory.
+- **No Autonomous Token or Design-System Modifications:** Never modify locked design tokens on `00 — UI Kit`, replace manual user edits, or redesign approved components/patterns without explicit user approval.
+- **Controlled Change Propagation:** When a user modifies an approved foundation, component, or pattern, inspect the latest Figma state, classify the affected layer (Primitive / Semantic / Component token / Component / Pattern), assess dependencies, propose updates via `design-system-change-manager`, and apply only approved changes.
+- **Concurrency & Inventory:** Maintain a clear component/pattern inventory and never modify the same Figma asset simultaneously from multiple agents.
 - **No One-Off Visual Styles:** Do not introduce bespoke or ad-hoc visual styles for individual screens without prior user approval.
+- **Approved First Screen Governance:** Never assume the original AI-generated First Screen is still the approved design, never ignore manual user refinements, never overwrite user-approved Figma changes, and never treat every screen as an identical copy of the First Screen—maintain visual consistency while respecting each screen's BA requirements.
 
 ---
 
@@ -112,13 +139,19 @@ When analyzing flows and screens, evaluate and document all applicable states:
 
 ## 6. Figma Design Requirements
 
-- **Native & Editable Output:** All final deliverables must be native, editable Figma layers and components—not static screenshots or flattened images.
-- **Dedicated UI Kit Page:** Maintain locked design tokens and foundational styles on a dedicated page named `00 — UI Kit`.
-- **Dedicated Components Page:** Maintain shared reusable project components on a dedicated page named `01 — Components` (managed continuously by `component-library-manager`), organized into clear sections.
-- **Organized Screen Pages:** Organize screen designs on separate, clearly named pages within the same Figma file.
-- **Single Design Source of Truth:** When designing screens, reference and reuse locked tokens from `00 — UI Kit` and shared component instances from `01 — Components` within that project's Figma file.
-- **Honest Tool Reporting:** Never claim to have accessed, inspected, or reused Figma components, styles, or variables unless the available tools actually verified and performed those actions.
-- **Handling Access Limitations:** If Figma access or editing capabilities are unavailable or restricted, clearly explain the exact limitation and ask the user how to proceed.
+- **Native & Editable Output:** All final deliverables must be native, editable Figma layers, variables, styles, components, and component sets—never static screenshots or flattened images.
+- **Mandatory Native Figma Text Style Binding (Hard Gate):** Every generated text layer across components, patterns, and screens **must** be bound to an existing Native Figma Text Style from `00 — UI Kit` using `await textNode.setTextStyleIdAsync(styleId)` during text creation—never by manually assigning `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, or `letterSpacing` as a substitute. Before generating UI, retrieve all existing local/library Text Styles (`figma.getLocalTextStylesAsync()`) and map semantic roles to real style IDs. After applying `setTextStyleIdAsync`, never overwrite typography properties with manual overrides, detach the style, or duplicate styles. If a text role has no matching style, report it explicitly rather than silently creating an unlinked text layer. **A text layer that looks visually correct but is not connected to its native Text Style is considered a failed implementation.** Run post-generation validation on every screen/component to verify `textStyleId` is bound on all applicable text nodes before marking work complete.
+- **Mandatory Auto Layout, Hug Contents & Responsive Resizing (Hard Gate):** Never impose arbitrary global fixed heights (such as a universal `40px` height) on content-driven containers (Alerts, Cards, Form Sections, Validation blocks, Notices). Distinguish strictly between (1) **Design-system-defined dimensions** (Buttons, Inputs, Icons, Selects, OTP boxes), (2) **Content-driven dimensions** (Alerts, Cards, Form sections → `layoutSizingVertical = 'HUG'`, never calling `resize()` after setting `HUG`/`AUTO`), and (3) **Responsive dimensions** (`FILL` container width with wrapping `textAutoResize = 'HEIGHT'` on multi-line text). Every generated screen and component must pass **Post-Generation Layout QA** verifying zero text overflow (`childBottom <= parentHeight`), zero vertical clipping, and proper parent expansion across short, long, and multi-line text before completion.
+- **External Figma Icon Library Architecture:** Consume icons as linked remote component instances from the approved centralized external Figma icon library (**Primary:** *Microsoft Fluent System Iconography* — `https://www.figma.com/community/file/836835755999342788/microsoft-fluent-system-iconography`, once duplicated into an accessible Figma workspace and published as a library). Never bulk-copy or detach an entire external icon library into project files. Use native `INSTANCE_SWAP` properties for interchangeable icon slots, keep icon dimensions strictly fixed and centered (never `FILL` container), separate clickable hit areas from visual icon bounds, and never claim external library integration until empirically verified via `get_libraries` / `importComponentByKeyAsync`.
+- **Dedicated UI Kit Page (`00 — UI Kit`):** Maintain locked design tokens and foundational styles in separate, fixed-width grouped category frames (`01 — Color System`, `02 — Typography`, `03 — Spacing & Layout`, `04 — Border Radius`, `05 — Shadows & Elevation`, `06 — Iconography`, `07 — Data Visualization & Charts`, `08 — Motion System`, `09 — Accessibility Foundations`) with Light & Dark semantic modes, Component Tokens, Web/Mobile text styles, and a functional `00 — Navigation Index` using native Figma internal node links.
+- **Dedicated Components Page (`01 — Components`):** Maintain shared reusable components in **8 separate, fixed-width grouped category frames** (`01 — Actions`, `02 — Forms`, `03 — Data Display`, `04 — Navigation`, `05 — Feedback`, `06 — Layout`, `07 — Overlays`, `08 — Data Visualization`) arranged in multi-row horizontal grids that grow vertically (never expanding width horizontally), with behavior-relevant states, concise documentation, and a functional `00 — Navigation Index`.
+- **Dedicated Patterns Page (`02 — Patterns`):** Maintain reusable multi-component UI & workflow patterns in **8 separate, fixed-width pattern family frames** (`01 — Dashboard Patterns`, `02 — Data Management`, `03 — Search & Filtering`, `04 — Onboarding`, `05 — Multi-step Forms`, `06 — Approval Workflows`, `07 — Empty & Error Experiences`, `08 — Complex Interactions`) composed from `01 — Components` instances, with Web/Mobile responsive notes, microcopy, WCAG 2.2 AA accessibility notes, and a functional `00 — Navigation Index`.
+- **Strict Layer Hierarchy & Naming:** Use numbered category frames, descriptive component/pattern family names, and native component/variant structures; avoid generic auto-generated names (`Frame 123`, `Group 456`, `Component 01`). Preserve meaningful user-managed names.
+- **Preservation & Controlled Organization Policy:** Reorganize existing assets by moving rather than regenerating them; preserve existing components, variants, properties, locked tokens, and user refinements. The AI may organize newly generated content, adjust vertical heights, and align grids, but must **not** arbitrarily reorganize entire approved category frames or create new categories without explicit user approval.
+- **Organized Screen Pages:** Organize screen designs on separate, clearly named pages within the same Figma file, keeping project-specific extensions separate from the Core Design System.
+- **Single Design Source of Truth:** When designing screens, reference and reuse locked tokens from `00 — UI Kit`, shared component instances from `01 — Components`, and approved patterns from `02 — Patterns`.
+- **Honest Tool Reporting & Validation:** Never claim to have accessed, inspected, implemented, or verified Figma assets unless the available tools actually executed and verified them. Report Design System Coverage strictly as `Complete`, `Partial`, `Missing`, `Not Applicable`, or `Unsupported / Requires Manual Work`.
+- **Handling Access Limitations:** If Figma access or editing capabilities are unavailable or restricted, clearly explain the exact limitation and provide the manual action required.
 
 ---
 

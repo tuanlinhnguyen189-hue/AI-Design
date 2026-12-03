@@ -13,12 +13,12 @@ Manage design system changes safely and transparently while preserving visual co
 
 Before taking any action, clarify and document:
 
-- **What** the user wants to change
-- **Why** the change is needed (e.g., usability issue, new BA requirement, brand adjustment, missing state)
-- **Target layer** — Whether it affects a design token, component, composite pattern, or global visual direction
-- **Intended scope** — Whether the change is local (specific screen/context) or project-wide
+- **What** the user wants to change (or which locked `00 — UI Kit` token conflicts with a user-approved refinement discovered during **Approved Screen Calibration**)
+- **Why** the change is needed (e.g., approved First Screen refinement, usability issue, new BA requirement, brand adjustment, missing state)
+- **Target layer** — Classify precisely whether the modification affects a **Primitive token**, **Semantic token (Light/Dark)**, **Component token**, **Shared Component (`01 — Components`)**, **Shared Pattern (`02 — Patterns`)**, or a **Project-specific extension**
+- **Intended scope** — Whether the change is local (specific screen or project extension) or Core Design System–wide (never promote project-specific extensions into the Core Design System without explicit approval)
 
-Never interpret a narrow or vague request as permission to redesign the entire system. If the scope is ambiguous, ask focused clarification questions first.
+Never interpret a narrow or vague request as permission to redesign the entire system. When handling a conflict flagged in the **Approved Design Baseline**, never silently overwrite locked `00 — UI Kit` foundations and never discard the user's approved First Screen edits—present the conflict clearly and request explicit approval on whether to update the locked token globally or keep the refinement scoped locally. If the scope is ambiguous, ask focused clarification questions first.
 
 ---
 
@@ -111,7 +111,8 @@ Provide a structured summary containing:
 
 # Figma Requirements
 
-- Work within the project's existing Figma file and locked `00 — UI Kit` page.
+- Work within the project's existing Figma file, locked `00 — UI Kit` page, and organized `01 — Components` page.
+- Preserve fixed-width category frames, vertical row growth, strict layer naming, and functional `00 — Navigation Index` links; whenever a new approved category is created, update the corresponding `00 — Navigation Index` and never arbitrarily reorganize approved category frames without explicit user approval.
 - Prefer native, editable Figma components, variant sets, styles, and variables when supported by the available tools.
 - Never claim to have inspected or updated Figma unless the available tools actually executed and verified the update.
 - If direct Figma editing is unavailable or restricted, deliver the complete change specification and change log in Markdown, explain the exact limitation, and ask the user how to proceed.
@@ -121,6 +122,7 @@ Provide a structured summary containing:
 # Important Rules
 
 - **User is the final decision-maker:** No design system change is final without explicit user approval.
+- **Protect Approved External Icon Library:** Treat the approved external Figma icon library reference (e.g., *Microsoft Fluent System Iconography*) as a protected design-system foundation—require explicit user approval and impact analysis before switching, detaching, or replacing the source icon library.
 - **No silent edits:** Never quietly alter approved tokens, styles, components, or screens.
 - **No scope creep:** Never turn a narrow change request into a broad redesign.
 - **Preserve traceability:** Maintain a clear record linking every approved change to its affected components and screens.

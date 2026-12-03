@@ -41,7 +41,7 @@ Use the following authoritative sources:
 - **Completed product screens in Figma** — Primary subject of the review.
 - **BA document and user flows** — Source of truth for confirmed business requirements and business logic.
 - **Locked UI Kit (`00 — UI Kit`)** — Source of truth for design tokens and foundational styles.
-- **Shared Component Library (`01 — Components`)** — Central library of reusable components managed by `component-library-manager`.
+- **Shared Component Library (`01 — Components`) & Pattern Library (`02 — Patterns`)** — Central libraries of reusable components (AI-created and human-created) and multi-component interaction patterns managed by `component-library-manager`.
 - **Approved first screen** — Product-specific visual, layout, and hierarchy benchmark.
 - **Existing UI states and interactions already designed** — Avoid flagging scenarios already covered.
 
@@ -70,9 +70,9 @@ For each relevant feature, user flow, and screen:
    - Recovery flow
    - Alternative screen state
 7. **Audit Component Library Opportunities (`01 — Components`):**
-   - Identify duplicated UI patterns across screens that should be consolidated into shared components on `01 — Components`.
+   - Identify duplicated UI patterns across screens that should be consolidated into shared components inside the proper fixed-width category frame on `01 — Components`.
    - Identify screens using inconsistent versions of the same component.
-   - Check whether missing UI states (e.g., alerts, toasts, empty/loading/error states) can reuse existing components on `01 — Components` before proposing new ones.
+   - Check whether missing UI states (e.g., alerts, toasts, empty/loading/error states) can reuse existing components in `05 — Feedback` or other `01 — Components` categories before proposing new ones.
 
 > **Pattern Discipline:** Do not automatically propose a separate full screen for every scenario. Reuse existing components, variants, and patterns from `01 — Components` and the locked `00 — UI Kit` whenever appropriate.
 
@@ -115,7 +115,7 @@ Phase 6 **cannot** be marked complete merely because the Missing Cases Report ha
 3. **Approved missing UI states implemented in Figma:** Implement **only** the user-approved missing UI states natively in Figma:
    - Reuse the locked `00 — UI Kit` strictly (propose any missing UI Kit component via `design-system-change-manager` first).
    - Preserve consistency with the approved first screen benchmark.
-   - Keep all Figma output native and editable (auto-layout, component instances, bound variables/styles—never screenshots).
+   - Keep all Figma output native and editable (auto-layout, component instances, bound color/spacing variables, **native Figma Text Style bindings via `setTextStyleIdAsync`**, and **content-aware `HUG` Auto Layout with `textAutoResize = 'HEIGHT'`**—never screenshots, unlinked manual typography, or fixed `40px` heights on multi-line alerts/validation containers). Validate both `textStyleId` binding and zero text overflow/clipping post-generation.
 4. **Completed missing-state updates approved by user *(Approval Gate 2)*:** Present the implemented missing-state updates (along with any still-unresolved `Needs BA Confirmation` items) and stop for explicit user approval.
 
 > **Phase 7 Handoff Gate:** Only after all four states above are satisfied may the workflow proceed to **Phase 7 (`design-qa-reviewer`)**, passing the completeness report, approved updates, and any unresolved `Needs BA Confirmation` items as inputs.
