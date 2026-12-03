@@ -34,6 +34,7 @@ If no suitable Variable exists → classify as `MISSING TOKEN`, report it, and s
 ### Step 4 — Generate with real bindings
 Apply structure, Auto Layout, text styles, spacing and radius first, then bind colors. API notes (common failure points):
 - `figma.variables.setBoundVariableForPaint(paint, 'color', variable)` **returns a new paint**; it does not mutate the input. Assign the result back (`node.fills = [boundPaint]`, `node.strokes = [boundPaint]`). Calling it without re-assigning leaves the layer unbound.
+- **Seed the paint with the variable's resolved color.** A paint created from a placeholder color (e.g. black) keeps that stored color and can render wrong even though `boundVariables` is correct. Use `const c = variable.resolveForConsumer(node).value` and build the paint from `c.r/c.g/c.b` before binding. Always take a screenshot as proof; `boundVariables` alone is not enough.
 - Bind per variant and per state, not only the default variant.
 - Bind in the correct mode context; verify Light and Dark resolve correctly.
 - Do not apply a Variable's resolved HEX as a fallback.
