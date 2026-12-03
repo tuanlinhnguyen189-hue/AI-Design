@@ -33,7 +33,7 @@ Do not duplicate or rewrite the detailed procedures of these skills inside this 
 Track the project across the following seven ordered phases:
 
 1. **Phase 1 — Reference Images to UI Kit**
-   - Input required: Visual reference images (do **not** require BA documents at this stage).
+   - Input required: Visual reference images, gathered through the **Intake Questionnaire** (reference UIs ~3, primary color, font preference, sample UI to learn from). Do **not** require BA documents at this stage.
    - Skill: `ui-kit-generator`
    - Output: Native, editable Figma UI Kit on `00 — UI Kit`.
 2. **Phase 2 — UI Kit Refinement and Lock** *(Mandatory Approval Gate)*
@@ -103,7 +103,7 @@ For each phase, track:
 
 - **Resume from actual state:** Start from the project's current verified phase rather than restarting from scratch.
 - **Enforce strict phase ordering:**
-  - If no UI Kit exists → start at **Phase 1** and ask for visual reference images (do not ask for BA documents yet).
+  - If no UI Kit exists → start at **Phase 1** and run the **Intake Questionnaire** (`ui-kit-generator` §0) as one message before anything else: reference UIs (~3), primary color, font preference, sample UI to analyze. Do not ask for BA documents yet.
   - If initial UI Kit exists but is not yet locked → stop at **Phase 2** for manual user refinement and explicit lock.
   - If UI Kit is locked and no BA document/first screen exists → start **Phase 3**, ask for the BA document, run `ba-requirement-analysis`, then design **exactly one** representative screen via `calibration-screen-designer`.
   - If the first screen exists but is not yet approved → stop at **Phase 4** for manual user refinement and explicit approval.
@@ -137,6 +137,7 @@ For each phase, track:
 ### At the Start of a Workflow or Session
 - Summarize the current workflow phase and status.
 - Identify the immediate next action and which skill will handle it.
+- At a brand-new project, send the Phase 1 Intake Questionnaire first (see `ui-kit-generator` §0) so the user can provide references, primary color, font and sample UI up front.
 - State what input (e.g., visual reference images in Phase 1, BA document in Phase 3) or user approval (Phase 2, Phase 4, Phase 6, Phase 7) is required to proceed.
 
 ### After Completing a Phase

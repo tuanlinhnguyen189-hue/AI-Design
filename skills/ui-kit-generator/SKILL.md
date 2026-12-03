@@ -9,6 +9,33 @@ Analyze visual reference images and generate a coherent, reusable, native, edita
 
 ---
 
+# 0. Intake Questionnaire (Ask First — Before Any Analysis or Generation)
+
+When Phase 1 starts (the user opens this project, says "start", or asks for a UI Kit), **do not begin analyzing or generating yet**. First send **one single message** with the questions below (in the user's language), so the user can supply everything at once and the UI Kit comes out better. Do not ask them one by one, and do not ask for BA documents.
+
+| # | Question (ask in the user's language) | Why it matters / how the answer is used |
+| :--- | :--- | :--- |
+| 1 | **Do you have reference UI designs?** Ideally about **3** (screenshots or Figma links). | Primary source for visual style, density, radius, spacing, component look. 3 varied references give a more reliable direction than 1; 1–2 are acceptable. |
+| 2 | **What is your primary (brand) color?** (HEX, or "pick it from the references") | Becomes the Brand primitive ramp (`500` anchor). If not given, derive it from the references and record it as an **Assumption** for the user to confirm. |
+| 3 | **Which font do you want, or should I follow the text in the references?** | Sets the typography family. If "follow the references", identify the closest font; confirm it is available in Figma (`listAvailableFontsAsync`) and propose a close alternative if not. |
+| 4 | **Do you have a sample UI / product I should analyze and learn the style from?** (Figma link, website URL, screenshots) — may be the same as question 1. | Analyzed for reusable principles (structure, hierarchy, tone). Learn the style; never copy it literally. |
+
+**Vietnamese wording (use when the user writes Vietnamese):**
+1. Bạn có bản UI tham khảo nào không? Khoảng 3 bản thì càng tốt (ảnh hoặc link Figma).
+2. Màu primary của bạn là gì? (mã HEX, hoặc "lấy theo ảnh tham khảo")
+3. Bạn muốn dùng font chữ nào, hay muốn theo font/text trong ảnh?
+4. Bạn có UI mẫu nào để tôi phân tích và học theo style không? (link Figma, website, ảnh — có thể trùng với câu 1)
+
+**Intake rules**
+- **Ask first, then wait.** Do not generate the UI Kit until the user has answered or explicitly said to proceed without something.
+- **Every answer is optional.** If the user skips an item: (1)/(4) no references → ask once more, then proceed only on explicit confirmation and state that the style is generic; (2) derive from references and flag as Assumption; (3) default to "follow the references", else a neutral sans-serif (e.g. Inter) flagged as Assumption.
+- **Do not re-ask what is already provided** in the conversation, attached images, or existing brand files.
+- **Reading references:** for images, view them; for Figma links, read them with the available Figma tools (screenshot, design context, variables) and never claim to have inspected anything the tools did not return. If a link is inaccessible, say so and ask for screenshots.
+- **Playback before building:** after receiving answers, summarize them as a short **Project Style Brief** (references used, primary color + source, font + source, style principles learned, assumptions) and let the user correct it. Then continue to Section 1.
+- Keep the intake lean: it asks only these four things. Other optional inputs (brand guidelines, existing design system, constraints) are covered under Inputs below.
+
+---
+
 # Inputs
 
 Required input:
@@ -23,7 +50,7 @@ Optional inputs (use only if provided):
 
 > **Phase 1 Input Rules:**
 > - **Do not require BA documents at this stage.** The UI Kit is generated from visual references, not BA documentation.
-> - If visual reference images are missing, stop and ask the user to provide them before generating the UI Kit.
+> - If visual reference images are missing, stop and ask the user to provide them before generating the UI Kit (the Intake Questionnaire above is the first step and covers this).
 > - Do not assume optional materials exist if they have not been provided.
 
 ---
