@@ -100,10 +100,28 @@ Define a clean, purposeful token system covering relevant categories:
   - Alias every semantic token to a Primitive variable (`VARIABLE_ALIAS`) rather than duplicating raw HEX values.
 - **Level 3 — Component Tokens:** Create component-specific tokens where they add meaningful control (`button-primary-bg`, `button-primary-bg-hover`, `button-primary-text`, `input-border-default`, `input-border-focus`, `input-border-error`, `card-background`, `card-border`, `modal-overlay`) referencing Semantic tokens via aliases.
 
-### B. Typography — Web & Mobile Native Styles (Up to 48px+)
-- Cover required families: **Display, Headline, Heading (H1–H6), Body (Large/Regular/Small), Label, Caption, Overline, Button, Navigation, Numeric / Data, Monospace / Code** covering sizes from `12px` up to at least `48px` (larger display sizes when justified).
-- For every typography token define: Font family, Font size, Font weight, Line height, Letter spacing, Intended usage, and Web/Mobile responsive counterpart.
-- Create **native Figma Text Styles** with semantic naming (e.g., `Heading / H1 / Web`, `Heading / H1 / Mobile`, `Body / Regular / Web`, `Body / Regular / Mobile`, `Caption / Regular`, `Numeric / KPI`, `Code / Mono`)—never visual text samples alone.
+### B. Typography — Standard 13-Level × 3-Weight Native Figma Text Style Scale (Default)
+Unless the user explicitly requests a different type system, generate the following **39 native Figma Text Styles** grouped cleanly by semantic level (`<Level>/<Weight>`, with `Regular`, `Medium`, and `Semibold` in every group — default typeface `Inter` when no other font is specified):
+
+| Group Name | Size / Line-Height (`px`) | Letter Spacing (`px`) | Weights Generated |
+| :--- | :--- | :--- | :--- |
+| **`Caption`** | `12 / 16` | `0` | `Caption/Regular`, `Caption/Medium`, `Caption/Semibold` |
+| **`Body 2`** | `14 / 20` | `0` | `Body 2/Regular`, `Body 2/Medium`, `Body 2/Semibold` |
+| **`Body 1`** | `16 / 24` | `0` | `Body 1/Regular`, `Body 1/Medium`, `Body 1/Semibold` |
+| **`Subhead 3`** | `18 / 28` | `-0.1` | `Subhead 3/Regular`, `Subhead 3/Medium`, `Subhead 3/Semibold` |
+| **`Subhead 2`** | `20 / 32` | `-0.2` | `Subhead 2/Regular`, `Subhead 2/Medium`, `Subhead 2/Semibold` |
+| **`Subhead 1`** | `24 / 36` | `-0.3` | `Subhead 1/Regular`, `Subhead 1/Medium`, `Subhead 1/Semibold` |
+| **`Heading 5`** | `28 / 36` | `-0.4` | `Heading 5/Regular`, `Heading 5/Medium`, `Heading 5/Semibold` |
+| **`Heading 4`** | `32 / 40` | `-0.5` | `Heading 4/Regular`, `Heading 4/Medium`, `Heading 4/Semibold` |
+| **`Heading 3`** | `36 / 44` | `-0.6` | `Heading 3/Regular`, `Heading 3/Medium`, `Heading 3/Semibold` |
+| **`Heading 2`** | `40 / 52` | `-0.8` | `Heading 2/Regular`, `Heading 2/Medium`, `Heading 2/Semibold` |
+| **`Heading 1`** | `48 / 64` | `-1.0` | `Heading 1/Regular`, `Heading 1/Medium`, `Heading 1/Semibold` |
+| **`Large 2`** | `60 / 72` | `-1.2` | `Large 2/Regular`, `Large 2/Medium`, `Large 2/Semibold` |
+| **`Large 1`** | `72 / 88` | `-1.5` | `Large 1/Regular`, `Large 1/Medium`, `Large 1/Semibold` |
+
+- **Figma Style Naming Rule:** Always use `<Group>/<Weight>` (e.g., `Caption/Regular`, `Body 2/Medium`, `Subhead 1/Semibold`, `Heading 1/Semibold`, `Large 1/Semibold`) so Figma's Text Styles picker displays clean, scannable collapsible folders (`Caption`, `Body 2`, `Body 1`, `Subhead 3..1`, `Heading 5..1`, `Large 2..1`).
+- **Native Text Styles Mandatory:** Always create actual Figma Text Styles (`figma.createTextStyle()`) and bind every showcase specimen and generated UI text layer via `await textNode.setTextStyleIdAsync(styleId)`—never visual text samples alone.
+- **Additional Roles (only when needed):** Add `Code/Mono` or dedicated Mobile overrides only when a project explicitly requires them; otherwise map Web and Mobile layouts cleanly across the 13-level scale.
 
 ### C. Spacing, Responsive Layout, Radius, Borders, Shadows, Iconography, Motion & Accessibility
 - **Spacing & Responsive Layout:** 4px-based spacing scale, page margins, container widths, column grids, gutters, vertical rhythm, and configurable **Desktop, Tablet, and Mobile** layout specifications.
