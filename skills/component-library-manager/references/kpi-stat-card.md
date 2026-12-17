@@ -14,20 +14,23 @@ Every KPI Stat Card follows a clean 3-zone vertical stack separated by a delicat
 ┌─────────────────────────────────────────────┐
 │  [Icon 32×32]  Metric Label                 │  ← Zone 1: Header Row (Icon Badge + Label)
 │                                             │
-│  1000                                       │  ← Zone 2: Restrained Metric Value (NOT oversized)
+│  1000                       +1,204 hôm nay  │  ← Zone 2: Value (Left) + Inline Delta (Right)
 │  ─────────────────────────────────────────  │  ← 1px Subtle Divider
-│  [▲ +7,1%]  so với 3 tháng trước            │  ← Zone 3: Footer Row (Subtitle OR Trend Pill + Comparison)
+│  Trung bình 2.3 giây / CV                   │  ← Zone 3: Footer Row (Contextual Note OR Trend Pill)
 └─────────────────────────────────────────────┘
 ```
 
 ### Exact Layout Rules
 - **Card Container:**
-  - `layoutMode = 'VERTICAL'`, `itemSpacing = 12`–`14` (between Header, Value, Divider, Footer — or group Top `[Header + Value]` with `gap = 12`, Divider, Footer with `gap = 10`–`12`).
-  - Padding: `16px` (`spacing/4`) vertical & horizontal (or `16px 20px` on wide cards).
-  - Fill: `color/bg/surface` (`#FFFFFF` in Light mode).
-  - Border: `1px solid` `color/border/subtle` (or `color/border/default` at low contrast) + Native Effect Style `Shadow / SM`.
-  - Corner Radius: `radius/lg` (`12px`, all 4 corners bound to Variable).
-  - Sizing: `FILL` horizontally inside a horizontal KPI row (`gap = 16px`, equal-width cards), `HUG` vertically (or `FILL` height inside a stretch row so all sibling KPI cards match height cleanly).
+  - `layoutMode = 'VERTICAL'`, `itemSpacing = 12`–`14` (between Header, Value Row, Divider, Footer).
+  - Padding: `16px 20px` (`spacing/4`–`spacing/5`).
+  - Fill: `color/bg/surface` (`#FFFFFF` in Light mode) placed on a slightly deeper canvas (`#F1F5F9`) so cards pop cleanly **without heavy drop shadows**.
+  - Border: `1px solid` `color/border/subtle` (`#E2E8F0` / `#DCE3EE`). Keep shadows off or ultra-subtle.
+  - Corner Radius: `radius/lg` (`12px`–`14px`, all 4 corners bound to Variable).
+  - Sizing: `FILL` horizontally inside a horizontal KPI row (`gap = 12px`–`16px`, equal-width cards), `FILL` height inside a stretch row so all sibling KPI cards match height cleanly.
+- **Zone 2 — Value + Inline Delta Row (`Horizontal, SPACE_BETWEEN, BASELINE/CENTER`):**
+  - **Left (Primary Metric):** Restrained, crisp `20px–22px` (`Subhead 2/Semibold` or `Bold`, `#0F172A`) — **never** oversized `36px+` numbers.
+  - **Right (Inline Change / Delta):** `12.5px–13px` `Inter Medium/Semi Bold`, colored `#2563EB` (brand info) or semantic green/red (`+1,204 hôm nay`, `100 CV xử lý mỗi giờ`, `+ 30 phiên hôm nay`, `90% hoàn tất onboarding`). Alternatively, a compact semantic trend pill (`▲ +8,4%`) when space is tight.
 
 ### Zone 1 — Header Row (`Icon Badge` + `Label`)
 - Horizontal Auto Layout (`itemSpacing = 10`–`12`, `counterAxisAlignItems = 'CENTER'`, `layoutSizingHorizontal = 'FILL'`, `layoutSizingVertical = 'HUG'`).
