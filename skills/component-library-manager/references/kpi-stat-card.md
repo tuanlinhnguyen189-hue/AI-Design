@@ -22,18 +22,18 @@ Every KPI Stat Card follows a clean 3-zone vertical stack separated by a delicat
 
 ### Exact Layout Rules
 - **Card Container:**
-  - `layoutMode = 'VERTICAL'`, `itemSpacing = 12`–`14` (between Header, Value Row, Divider, Footer).
-  - Padding: `16px 20px` (`spacing/4`–`spacing/5`).
+  - `layoutMode = 'VERTICAL'`, `itemSpacing = 12` or `16` (strictly divisible by 4 — never `14` or `18`).
+  - Padding: `16px 20px` or `16px` (`spacing/4`–`spacing/5`, strictly divisible by 4).
   - Fill: `color/bg/surface` (`#FFFFFF` in Light mode) placed on a slightly deeper canvas (`#F1F5F9`) so cards pop cleanly **without heavy drop shadows**.
   - Border: `1px solid` `color/border/subtle` (`#E2E8F0` / `#DCE3EE`). Keep shadows off or ultra-subtle.
-  - Corner Radius: `radius/lg` (`12px`–`14px`, all 4 corners bound to Variable).
-  - Sizing: `FILL` horizontally inside a horizontal KPI row (`gap = 12px`–`16px`, equal-width cards), `FILL` height inside a stretch row so all sibling KPI cards match height cleanly.
+  - Corner Radius: `radius/lg` (`12px`, all 4 corners bound to Variable).
+  - Sizing: `FILL` horizontally inside a horizontal KPI row (`gap = 12px` or `16px`, equal-width cards), `FILL` height inside a stretch row so all sibling KPI cards match height cleanly.
 - **Zone 2 — Value + Inline Delta Row (`Horizontal, SPACE_BETWEEN, BASELINE/CENTER`):**
-  - **Left (Primary Metric):** Restrained, crisp `20px–22px` (`Subhead 2/Semibold` or `Bold`, `#0F172A`) — **never** oversized `36px+` numbers.
+  - **Left (Primary Metric):** Restrained, crisp `20px–22px` (`Subhead 2/Semibold`, `600`, `#0F172A`) — **never** oversized `36px+` numbers and **never** `Bold (700+)`.
   - **Right (Inline Change / Delta):** `12.5px–13px` `Inter Medium/Semi Bold`, colored `#2563EB` (brand info) or semantic green/red (`+1,204 hôm nay`, `100 CV xử lý mỗi giờ`, `+ 30 phiên hôm nay`, `90% hoàn tất onboarding`). Alternatively, a compact semantic trend pill (`▲ +8,4%`) when space is tight.
 
 ### Zone 1 — Header Row (`Icon Badge` + `Label`)
-- Horizontal Auto Layout (`itemSpacing = 10`–`12`, `counterAxisAlignItems = 'CENTER'`, `layoutSizingHorizontal = 'FILL'`, `layoutSizingVertical = 'HUG'`).
+- Horizontal Auto Layout (`itemSpacing = 8` or `12`, `counterAxisAlignItems = 'CENTER'`, `layoutSizingHorizontal = 'FILL'`, `layoutSizingVertical = 'HUG'`).
 - **Tinted Soft Icon Badge (`32×32px` FIXED, `cornerRadius = 8px` bound to `radius/md`):**
   - Centered `16×16px` filled icon (prefer linked External Fluent Icon instance recolored via Variable; fallback to clean vector icon if library unavailable).
   - Soft pastel semantic fill + matching crisp semantic icon color:
